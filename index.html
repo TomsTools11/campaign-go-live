@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign Configuration | Loccisano Agency, Inc.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #191919;
+      --bg-secondary: #202020;
+      --bg-elevated: #2F2F2F;
+      --bg-hover: #474C50;
+      --text-primary: #FFFFFF;
+      --text-secondary: #EDEEEE;
+      --text-muted: #A7A39A;
+      --blue: #407EC9;
+      --blue-hover: #327DA9;
+      --blue-light: #0083BB;
+      --green: #448361;
+      --orange: #D9730D;
+      --red: #D44E49;
+      --border: #444B4E;
+      --font-display: 'Red Hat Display', system-ui, sans-serif;
+      --font-body: 'Geist', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left h1 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .header-left .subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .header-right strong { color: var(--text-secondary); }
+
+    /* Section titles */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Campaign cards side by side */
+    .campaigns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .campaign-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .campaign-header {
+      padding: 1.25rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .campaign-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .campaign-badge.ny1 { background: var(--blue); }
+    .campaign-badge.ny2 { background: var(--green); }
+
+    .campaign-header-text h2 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .campaign-header-text .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .tag-blue { background: rgba(64,126,201,0.15); color: var(--blue); }
+    .tag-green { background: rgba(68,131,97,0.15); color: var(--green); }
+
+    .campaign-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .config-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(68,75,78,0.4);
+    }
+    .config-row:last-child { border-bottom: none; }
+    .config-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .config-value {
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+    .config-value.highlight-blue { color: var(--blue); }
+    .config-value.highlight-green { color: var(--green); }
+
+    /* Ad creative preview */
+    .ad-preview {
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      border-left: 3px solid;
+    }
+    .ad-preview.ny1-accent { border-left-color: var(--blue); }
+    .ad-preview.ny2-accent { border-left-color: var(--green); }
+    .ad-preview-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .ad-preview-headline {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    /* Shared config section */
+    .shared-section {
+      margin-bottom: 2rem;
+    }
+
+    .shared-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .shared-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .shared-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Bid modifier visual */
+    .bid-visual {
+      margin-top: 1rem;
+    }
+    .bid-bar-group {
+      margin-bottom: 0.75rem;
+    }
+    .bid-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+    .bid-bar-label span:first-child { color: var(--text-muted); }
+    .bid-bar-label span:last-child { color: var(--text-primary); font-weight: 600; }
+    .bid-bar-track {
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bid-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .bid-bar-fill.primary { background: var(--blue); }
+    .bid-bar-fill.base { background: var(--text-muted); }
+
+    /* Filter pills */
+    .filter-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filter-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid rgba(68,75,78,0.5);
+    }
+    .filter-pill.exclude {
+      background: rgba(212,78,73,0.08);
+      border-color: rgba(212,78,73,0.25);
+      color: var(--red);
+    }
+    .filter-pill.target {
+      background: rgba(64,126,201,0.08);
+      border-color: rgba(64,126,201,0.25);
+      color: var(--blue);
+    }
+
+    /* Zip code visual */
+    .zip-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .zip-stat-number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .zip-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .zip-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* Budget section */
+    .budget-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .budget-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+    .budget-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .timeline-phase {
+      padding: 1.25rem 1.5rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .timeline-phase:last-child { border-right: none; }
+    .timeline-phase-bar {
+      height: 3px;
+      border-radius: 2px;
+      margin-bottom: 0.75rem;
+    }
+    .phase-1 .timeline-phase-bar { background: var(--blue); }
+    .phase-2 .timeline-phase-bar { background: var(--orange); }
+    .phase-3 .timeline-phase-bar { background: var(--green); }
+    .timeline-phase h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.125rem;
+    }
+    .timeline-phase .phase-period {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .timeline-phase ul {
+      list-style: none;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .timeline-phase ul li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .phase-1 ul li::before { background: var(--blue); }
+    .phase-2 ul li::before { background: var(--orange); }
+    .phase-3 ul li::before { background: var(--green); }
+
+    /* Open items */
+    .open-items {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .open-items-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .open-items-header h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .open-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 0.65rem 1.5rem;
+      border-bottom: 1px solid rgba(68,75,78,0.3);
+      font-size: 0.8rem;
+    }
+    .open-item:last-child { border-bottom: none; }
+    .open-item-desc { color: var(--text-secondary); }
+    .open-item-owner { color: var(--text-muted); font-size: 0.75rem; }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .dot-red { background: var(--red); }
+    .dot-yellow { background: var(--orange); }
+    .dot-green { background: var(--green); }
+    .status-dot.pending { color: var(--red); }
+    .status-dot.progress { color: var(--orange); }
+    .status-dot.ready { color: var(--green); }
+
+    /* Competitive notes */
+    .notes-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .note-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .note-item-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .note-item-value {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: #fff; color: #222; font-size: 11px; }
+      .page { padding: 0; max-width: 100%; }
+      .campaign-card, .shared-card, .budget-card, .timeline, .open-items, .note-item {
+        background: #fafafa; border-color: #ddd; break-inside: avoid;
+      }
+      .campaign-badge.ny1, .campaign-badge.ny2 { color: #fff; }
+      .bid-bar-track { background: #e5e5e5; }
+      h1, h2, h3, h4, .config-value, .zip-stat-number, .note-item-value { color: #111; }
+      .text-primary, .text-secondary { color: #222; }
+      .filter-pill { border-color: #ccc; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .campaigns, .shared-grid, .budget-row, .timeline, .notes-strip {
+        grid-template-columns: 1fr;
+      }
+      .header { flex-direction: column; gap: 1rem; }
+      .header-right { text-align: left; }
+      .open-item { grid-template-columns: 1fr auto; }
+      .open-item-owner { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem">
+          <img src="goal_wht_copy.png" alt="GOAL Platform" style="height:28px;width:auto;opacity:0.9">
+          <h1>Campaign Configuration</h1>
+        </div>
+        <div class="subtitle">Loccisano Agency, Inc. &mdash; GOAL Platform</div>
+      </div>
+      <div class="header-right">
+        <strong>Joseph Loccisano</strong> &middot; Allstate<br>
+        New York &middot; Auto Insurance<br>
+        March 6, 2026
+      </div>
+    </header>
+
+    <!-- Two Campaign Cards -->
+    <div class="section-title">Campaign Setup</div>
+    <div class="campaigns">
+
+      <!-- NY1 -->
+      <div class="campaign-card">
+        <div class="campaign-header">
+          <div class="campaign-badge ny1">NY1</div>
+          <div class="campaign-header-text">
+            <h2>Auto &mdash; Homeowner</h2>
+            <span class="tag tag-blue">Homeowner = Yes</span>
+          </div>
+        </div>
+        <div class="campaign-body">
+          <div class="config-row">
+            <span class="config-label">Line of Business</span>
+            <span class="config-value">Auto Insurance</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">State</span>
+            <span class="config-value">New York</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Base Bid</span>
+            <span class="config-value highlight-blue">$5.50 / lead</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Daily Budget</span>
+            <span class="config-value" style="color:var(--orange)">Joe to Confirm</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Schedule</span>
+            <span class="config-value">Mon&ndash;Fri (5 days)</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Age Modifier</span>
+            <span class="config-value" style="font-size:0.75rem">"Equals Between"</span>
+          </div>
+          <div class="ad-preview ny1-accent">
+            <div class="ad-preview-label">Ad Creative</div>
+            <div class="ad-preview-headline">"New Yorkers are overpaying for auto insurance. Are you? Find out now."</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NY2 -->
+      <div class="campaign-card">
+        <div class="campaign-header">
+          <div class="campaign-badge ny2">NY2</div>
+          <div class="campaign-header-text">
+            <h2>Auto &mdash; All Prospects</h2>
+            <span class="tag tag-green">Homeowner = Any</span>
+          </div>
+        </div>
+        <div class="campaign-body">
+          <div class="config-row">
+            <span class="config-label">Line of Business</span>
+            <span class="config-value">Auto Insurance</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">State</span>
+            <span class="config-value">New York</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Base Bid</span>
+            <span class="config-value highlight-green">$5.50 / lead</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Daily Budget</span>
+            <span class="config-value" style="color:var(--orange)">Joe to Confirm</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Schedule</span>
+            <span class="config-value">Mon&ndash;Fri (5 days)</span>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Age Modifier</span>
+            <span class="config-value" style="font-size:0.75rem">"Doesn't Equal"</span>
+          </div>
+          <div class="ad-preview ny2-accent">
+            <div class="ad-preview-label">Ad Creative</div>
+            <div class="ad-preview-headline">"Trusted by over 3,000 New York families for auto insurance since 2014"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared: Targeting, Bid Modifiers, Zip Codes -->
+    <div class="section-title">Shared Targeting &amp; Filters</div>
+    <div class="shared-grid shared-section">
+
+      <!-- Filters -->
+      <div class="shared-card">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Demographic Filters
+        </h3>
+        <ul class="filter-list">
+          <li class="filter-pill target">Age 25&ndash;65</li>
+          <li class="filter-pill target">NY Residents</li>
+          <li class="filter-pill target">1yr+ Coverage</li>
+          <li class="filter-pill target">Liberty Mutual</li>
+          <li class="filter-pill exclude">No DUI</li>
+          <li class="filter-pill exclude">No DWI</li>
+          <li class="filter-pill exclude">No SR-22</li>
+        </ul>
+        <div class="zip-note" style="margin-top:0.75rem">
+          Continuous coverage minimum (6mo vs 1yr) pending confirmation.
+          Carrier targeting expansion in progress.
+        </div>
+      </div>
+
+      <!-- Bid Modifiers -->
+      <div class="shared-card">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Bid Modifiers
+        </h3>
+        <div class="bid-visual">
+          <div class="bid-bar-group">
+            <div class="bid-bar-label">
+              <span>Age 25&ndash;40 (125%)</span>
+              <span>$6.88</span>
+            </div>
+            <div class="bid-bar-track">
+              <div class="bid-bar-fill primary" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="bid-bar-group">
+            <div class="bid-bar-label">
+              <span>Age 41&ndash;65 (100%)</span>
+              <span>$5.50</span>
+            </div>
+            <div class="bid-bar-track">
+              <div class="bid-bar-fill base" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="zip-note">
+          25&ndash;40 is Allstate's best-closing age group.
+          125% modifier prioritizes winning bids for this segment.
+        </div>
+      </div>
+
+      <!-- Zip Codes -->
+      <div class="shared-card">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Zip Code Targeting
+        </h3>
+        <div class="zip-stat">
+          <span class="zip-stat-number">698</span>
+          <span class="zip-stat-label">zip codes<br>from 1,600 ranked</span>
+        </div>
+        <div class="zip-note">
+          Top-ranked zips by Allstate close rate vs. GEICO, State Farm, Liberty Mutual.
+          Manhattan excluded (not price competitive).
+          Start wide, narrow after 30 days of data.
+        </div>
+      </div>
+    </div>
+
+    <!-- Competitive Positioning -->
+    <div class="section-title">Competitive Positioning</div>
+    <div class="notes-strip">
+      <div class="note-item">
+        <div class="note-item-label">Sweet Spot</div>
+        <div class="note-item-value">$20&ndash;$30/mo<br><span style="font-weight:400;font-size:0.75rem;color:var(--text-muted)">above competitor &amp; still closes</span></div>
+      </div>
+      <div class="note-item">
+        <div class="note-item-label">Best Matchup</div>
+        <div class="note-item-value">Liberty Mutual<br><span style="font-weight:400;font-size:0.75rem;color:var(--text-muted)">customers convert well</span></div>
+      </div>
+      <div class="note-item">
+        <div class="note-item-label">Geographic Strength</div>
+        <div class="note-item-value">Outside 5 Boroughs<br><span style="font-weight:400;font-size:0.75rem;color:var(--text-muted)">NYC pricing less competitive</span></div>
+      </div>
+      <div class="note-item">
+        <div class="note-item-label">Ideal Customer</div>
+        <div class="note-item-value">25&ndash;40, Homeowner<br><span style="font-weight:400;font-size:0.75rem;color:var(--text-muted)">6mo+ coverage, decent credit</span></div>
+      </div>
+    </div>
+
+    <!-- Budget & Billing -->
+    <div class="section-title">Budget &amp; Billing</div>
+    <div class="budget-row">
+      <div class="budget-card">
+        <h3>Cost Structure</h3>
+        <div class="config-row">
+          <span class="config-label">Base Bid</span>
+          <span class="config-value">$5.50 / lead</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Modified Bid (25&ndash;40)</span>
+          <span class="config-value highlight-blue">$6.88 / lead</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Billing Model</span>
+          <span class="config-value">Pay-per-lead, exclusive</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Billing Cycle</span>
+          <span class="config-value">1st week of each month</span>
+        </div>
+      </div>
+      <div class="budget-card">
+        <h3>Setup &amp; Caps</h3>
+        <div class="config-row">
+          <span class="config-label">Setup Fee</span>
+          <span class="config-value">$800 (at go-live)</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Deposit Paid</span>
+          <span class="config-value highlight-green">$250 &rarr; ad spend</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Daily Cap</span>
+          <span class="config-value">Hard cap, auto-pause</span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Daily Budget</span>
+          <span class="config-value" style="color:var(--orange)">Joe to Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optimization Timeline -->
+    <div class="section-title">90-Day Optimization Roadmap</div>
+    <div class="timeline">
+      <div class="timeline-phase phase-1">
+        <div class="timeline-phase-bar"></div>
+        <h4>Data Gathering</h4>
+        <div class="phase-period">Weeks 1&ndash;4</div>
+        <ul>
+          <li>Launch NY1 + NY2 simultaneously</li>
+          <li>Collect volume, conversion &amp; CPA</li>
+          <li>Monitor age, zip &amp; carrier data</li>
+          <li>Joe provides dispositions</li>
+        </ul>
+      </div>
+      <div class="timeline-phase phase-2">
+        <div class="timeline-phase-bar"></div>
+        <h4>Optimize</h4>
+        <div class="phase-period">Weeks 5&ndash;8</div>
+        <ul>
+          <li>Cut underperforming zips</li>
+          <li>Increase bids on winners</li>
+          <li>Compare NY1 vs NY2 results</li>
+          <li>Evaluate home campaign add-on</li>
+        </ul>
+      </div>
+      <div class="timeline-phase phase-3">
+        <div class="timeline-phase-bar"></div>
+        <h4>Measure &amp; Iterate</h4>
+        <div class="phase-period">Weeks 9&ndash;12</div>
+        <ul>
+          <li>Measure optimization impact</li>
+          <li>Refine targeting &amp; creative</li>
+          <li>First formal account review</li>
+          <li>Repeat the cycle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer" style="margin-top:2rem">
+      <img src="goal_wht_copy.png" alt="GOAL" style="height:18px;width:auto;opacity:0.5;vertical-align:middle;margin-right:0.4rem">
+      Loccisano Agency, Inc. &middot; Prepared March 6, 2026
+    </div>
+
+  </div>
+</body>
+</html>
